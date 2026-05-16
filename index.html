@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS HW-06 — OOP</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        max-width: 540px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1a1a1a;
+        line-height: 1.5;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+      }
+
+      section + section {
+        border-top: 1px solid #ddd;
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.75rem;
+      }
+
+      .result {
+        padding: 0.5rem 0.75rem;
+        background: #f5f7f9;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        min-height: 2rem;
+        font-family: 'SF Mono', ui-monospace, monospace;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>JS HW-06 — OOP</h1>
+
+    <section>
+      <h2>Task 1 — customer account</h2>
+      <div class="result" id="task-1-result"></div>
+    </section>
+
+    <section>
+      <h2>Task 2 — storage</h2>
+      <div class="result" id="task-2-result"></div>
+    </section>
+
+    <section>
+      <h2>Task 3 — string builder</h2>
+      <div class="result" id="task-3-result"></div>
+    </section>
+
+    <script type="module">
+      import { customer } from './js/task-1.js';
+      import { Storage } from './js/task-2.js';
+      import { StringBuilder } from './js/task-3.js';
+
+      const task1Result = document.querySelector('#task-1-result');
+      task1Result.textContent = [
+        `Discount: ${customer.getDiscount()}`,
+        `Balance: ${customer.getBalance()}`,
+        `Orders: ${JSON.stringify(customer.getOrders())}`,
+      ].join('\n');
+
+      const task2Result = document.querySelector('#task-2-result');
+      const storage = new Storage(['Nanitoids', 'Prolonger', 'Antigravitator']);
+      storage.addItem('Droid');
+      storage.removeItem('Prolonger');
+      task2Result.textContent = `Items: ${JSON.stringify(storage.getItems())}`;
+
+      const task3Result = document.querySelector('#task-3-result');
+      const builder = new StringBuilder('.');
+      builder.padStart('^');
+      builder.padEnd('^');
+      builder.padBoth('=');
+      task3Result.textContent = `Value: ${builder.getValue()}`;
+    </script>
+    <script type="module" src="./js/task-1.js"></script>
+    <script type="module" src="./js/task-2.js"></script>
+    <script type="module" src="./js/task-3.js"></script>
+  </body>
+</html>
